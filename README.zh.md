@@ -8,6 +8,8 @@
 
 [English](./README.md) | 简体中文
 
+> **Fork 说明：** 此 fork 新增了 `SessionStart` hook（[`hooks/`](./hooks)），会在每次会话启动、`/clear` 以及上下文压缩后，将指南注入上下文。上游只提供 skill，指南仅在智能体主动调用时才会进入上下文，且无法在压缩后留存。
+
 ## 问题所在
 
 来自 Andrej 的推文：
@@ -102,7 +104,7 @@ LLM 经常默默选择一种解释然后执行。这个原则强制明确推理�
 
 在 Claude Code 中，首先添加插件市场：
 ```
-/plugin marketplace add forrestchang/andrej-karpathy-skills
+/plugin marketplace add wadehuangdeveloper/andrej-karpathy-skills
 ```
 
 然后安装插件：
@@ -116,13 +118,13 @@ LLM 经常默默选择一种解释然后执行。这个原则强制明确推理�
 
 新项目：
 ```bash
-curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md
+curl -o CLAUDE.md https://raw.githubusercontent.com/wadehuangdeveloper/andrej-karpathy-skills/main/CLAUDE.md
 ```
 
 已有项目（追加）：
 ```bash
 echo "" >> CLAUDE.md
-curl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md >> CLAUDE.md
+curl https://raw.githubusercontent.com/wadehuangdeveloper/andrej-karpathy-skills/main/CLAUDE.md >> CLAUDE.md
 ```
 
 ## 在 Cursor 中使用
