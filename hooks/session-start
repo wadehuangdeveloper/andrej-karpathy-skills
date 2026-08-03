@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# SessionStart hook: inject karpathy-guidelines into context.
+#
+# The plugin ships the skill only — it enters context solely when the agent
+# chooses to invoke it, and never survives a compaction. Injecting it here
+# keeps it present for every turn that writes code.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+SKILL="$(cd "${SCRIPT_DIR}/.." && pwd)/skills/karpathy-guidelines/SKILL.md"
+
+[ -r "$SKILL" ] || exit 0
+command -v jq >/dev/null 2>&1 || exit 0
+
+jq -Rs '{
+  hookSpecificOutput: {
+    hookEventName: "SessionStart",
+    additionalContext: ("<EXTREMELY_IMPORTANT>\nThese guidelines constrain HOW code is written. They apply to every code change, including inside other skills or workflows — none of them override this.\n\n" + . + "\n</EXTREMELY_IMPORTANT>")
+  }
+}' "$SKILL"
